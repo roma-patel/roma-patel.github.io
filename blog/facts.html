@@ -1,0 +1,592 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>A Collection of Facts</title>
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+  <style>
+
+    :root {
+      --background: #FBFAF7;
+      --text: #25241F;
+      --muted: #686A62;
+      --accent: #7B3F2E;
+      --rule: #DEDBD3;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--accent);
+      text-underline-offset: 3px;
+    }
+
+
+    /* =========================================
+       NAVIGATION
+       ========================================= */
+
+    .site-nav {
+      border-bottom: 1px solid var(--rule);
+      background: var(--background);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-inner {
+      max-width: 1080px;
+      margin: auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+    }
+
+    .brand {
+      font-weight: 650;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      font-size: 0.9rem;
+    }
+
+    .links a {
+      text-decoration: none;
+    }
+
+    .links a:hover,
+    .links .active {
+      text-decoration: underline;
+    }
+
+
+    /* =========================================
+       MAIN READING COLUMN
+       ========================================= */
+
+    main {
+      max-width: 768px;
+      margin: 0 auto;
+      padding: 48px 24px 64px;
+    }
+
+    .back-link {
+      font-size: 0.85rem;
+      text-decoration: none;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+
+    /* =========================================
+       ARTICLE HEADER
+       ========================================= */
+
+    .post-header {
+      margin: 40px 0 30px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      letter-spacing: 0.13em;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(2.3rem, 6vw, 3.5rem);
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin: 16px 0;
+    }
+
+    .subtitle {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.2rem;
+      font-style: italic;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+
+    /* =========================================
+       ESSAY TYPOGRAPHY
+       ========================================= */
+
+    .essay {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.12rem;
+      line-height: 1.85;
+      overflow-wrap: anywhere;
+    }
+
+    .essay p {
+      margin: 0 0 1.15em;
+    }
+
+
+    /* =========================================
+       INDIVIDUAL FACTS
+
+       DM Mono applies only to these sections.
+       Write the content in lowercase manually.
+       ========================================= */
+
+    .fact {
+      margin: 0;
+      font-family: 'DM Mono', 'Courier New', monospace;
+      font-size: 0.95rem;
+      font-weight: 400;
+      line-height: 1.9;
+      letter-spacing: -0.015em;
+    }
+
+    .fact strong {
+      font-weight: 500;
+    }
+
+    .fact a {
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+
+
+    /* Automatic decorative separator.
+       Change the content below to use a
+       different symbol between facts. */
+
+    .fact::before {
+      content: '⁕  ⁕  ⁕';
+      display: block;
+      text-align: center;
+      color: var(--accent);
+      font-family: Georgia, serif;
+      font-size: 1rem;
+      letter-spacing: 0.28em;
+      margin: 32px 0;
+    }
+
+
+    /* =========================================
+       SOURCES AND FURTHER READING
+       ========================================= */
+
+    .source {
+      font-family: system-ui, sans-serif;
+      font-size: 0.8rem;
+      font-style: italic;
+      color: var(--muted);
+      letter-spacing: normal;
+    }
+
+
+    /* =========================================
+       OPTIONAL QUOTATIONS
+       ========================================= */
+
+    blockquote {
+      margin: 24px 0;
+      padding: 4px 0 4px 22px;
+      border-left: 2px solid var(--accent);
+      color: var(--muted);
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.05rem;
+      font-style: italic;
+      line-height: 1.75;
+      letter-spacing: normal;
+    }
+
+    blockquote cite {
+      display: block;
+      font-family: system-ui, sans-serif;
+      font-size: 0.8rem;
+      font-style: normal;
+    }
+
+
+    /* =========================================
+       OPTIONAL IMAGES AND CAPTIONS
+       ========================================= */
+
+    figure {
+      margin: 28px 0;
+    }
+
+    figure img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: auto;
+    }
+
+    figcaption {
+      color: var(--muted);
+      font: 0.8rem/1.5 system-ui, sans-serif;
+      margin-top: 10px;
+      letter-spacing: normal;
+    }
+
+
+    /* =========================================
+       CLOSING NOTE
+       ========================================= */
+
+    .closing {
+      border-top: 1px solid var(--rule);
+      margin-top: 42px !important;
+      padding-top: 24px;
+      color: var(--muted);
+      font-style: italic;
+      font-size: 0.95rem;
+    }
+
+
+    /* =========================================
+       FOOTER
+       ========================================= */
+
+    footer {
+      border-top: 1px solid var(--rule);
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+
+    /* =========================================
+       MOBILE LAYOUT
+       ========================================= */
+
+    @media (max-width: 600px) {
+
+      main {
+        padding: 32px 22px 48px;
+      }
+
+      .nav-inner {
+        padding: 14px 22px;
+      }
+
+      .links {
+        gap: 8px 16px;
+        font-size: 0.8rem;
+      }
+
+      .post-header {
+        margin-top: 30px;
+      }
+
+      .fact {
+        font-size: 0.88rem;
+        line-height: 1.85;
+      }
+
+      .fact::before {
+        margin: 28px 0;
+      }
+
+      .subtitle {
+        font-size: 1.1rem;
+      }
+
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+  <!-- =========================================
+       WEBSITE NAVIGATION
+       ========================================= -->
+
+  <nav class="site-nav" aria-label="Main navigation">
+
+    <div class="nav-inner">
+
+      <a class="brand" href="../index.html">
+        Roma Patel
+      </a>
+
+      <div class="links">
+
+        <a href="../papers.html">Papers</a>
+
+        <a class="active"
+           href="../blog.html"
+           aria-current="true">Blog</a>
+
+        <a href="../research-code.html">Research</a>
+
+        <a href="../talks.html">Talks</a>
+
+      </div>
+
+    </div>
+
+  </nav>
+
+
+  <main>
+
+    <a class="back-link" href="../blog.html">
+      ← Back to blog
+    </a>
+
+
+    <!-- =========================================
+         EDIT: POST TITLE, SUBTITLE AND DATE
+         ========================================= -->
+
+    <header class="post-header">
+
+      <div class="eyebrow">
+        Notes &amp; observations
+      </div>
+
+      <h1>Footnotes to Academic History</h1>
+
+      <p class="subtitle">
+        This page contains a (growing) collection of facts that I've encountered: in a book, 
+        a documentary, an academic interaction, or even someone else's blog. I'm not
+        often good at remembering these facts, so I write them down in a little sticky note app
+        and add them to this collection.
+
+      </p>
+
+      <div class="meta">
+        December 2024 · An ongoing collection
+      </div>
+
+    </header>
+
+
+    <article class="essay">
+
+
+
+
+      <!-- =========================================
+           FACT 1
+
+           Example with multiple paragraphs
+           and a further reading link.
+           ========================================= -->
+
+      <section class="fact" aria-label="Observation 1">
+
+        <p>
+- in the summer of 1816, mary shelley, lord byron, and their signifcant others, fled to a villa in geneva to escape a storm. while sheltering there, they dared each other to write the scariest of horror stories each could imagine, while the rain and thunder and giant gusts of wind whipped around the cabin. mary shelley wrote a story of a horrific doctor, the distinction between living and non-living matter, and a monster arising from a human corpse: later rising to acclaim as frankenstein! lord byron also wrote a supernatural story, that he never finished.
+
+        </p>
+
+
+
+      </section>
+
+
+      <!-- =========================================
+           FACT 2
+
+           Example with an optional quotation.
+           Quotations retain their original
+           capitalization and use a serif font.
+           ========================================= -->
+
+      <section class="fact" aria-label="Observation 2">
+
+        <p>
+- mark lombardi, an american conceptual artist born in the 1950s, one day decided to use his artistic abilities to turn investigative research into art. he once assembled 14,000 handwritten index cards using publicly available information into an intricate hand-drawn map of covert networks between influential people and organizations. these drawings were so influential in their ability to help real-world investigations (politics, finance, terrorist attacks) that the fbi contacted the whitney, that hosted his drawings, to gain access. even more strangely, mark died in 2000: he was found dead in his apartment in brooklyn a year before 9/11.
+
+        </p>
+
+
+
+        <p class="source">
+          Source:
+          <a href="#">Original source ↗</a>
+        </p>
+
+      </section>
+
+
+      <!-- =========================================
+           FACT 3
+
+           Example with an inline link.
+           ========================================= -->
+
+      <section class="fact" aria-label="Observation 3">
+
+        <p>
+- woody guthrie, who died of huntington's, had eight children, five of who miraculously did not all get this dangerous degenerative disease. his mother, nora, also suffered and died from this disease (huntington’s starts with nerve cells decaying, psychosis, depression, and gradual loss of motor function). sadly, two children did succumb to it and die.
+
+- interestingly, an academic paper written about guthrie and huntington’s observed that his most productive song-writing era occurred in the five years immediately preceding the onset of the disease: leading to several hypotheses about how such neurological changes might contribute to accelerated creative productivity. 
+
+        </p>
+
+      </section>
+
+
+      <!-- =========================================
+           FACT 4
+
+           Simple text-only example.
+           ========================================= -->
+
+      <section class="fact" aria-label="Observation 4">
+
+        <p>
+ - sybil leek, england's famous self-proclaimed psychic and white witch, was reportedly commissioned by the army to write a chart that convinced rudolf hess---a nazi, and sincere believer in astrology and reading the skies---to fly a fighter aircraft to scotland where he was then captured. he simply thought he was following a psychic higher order calling, but was maybe actually just subject to the strangest form of political espionage.
+
+        </p>
+
+      </section>
+
+
+      <!-- =========================================
+           FACT 5
+           ========================================= -->
+
+      <section class="fact" aria-label="Observation 5">
+
+        <p>
+- hellen keller, the famously deaf and blind author and disability rights advocate, was once accused of plagiarism for her story "the frost king" that she wrote as a birthday present to an esteemed friend. it allegedly bore too much similarity to margaret canby's "birdie and his fairy friends", but helen swore that she had never read or heard a retelling of the story. this really intrigued psychology research programs (particularly defense departments) since this signified some sort of act of telepathy, gaining of information without sensory input, or recalling information without memory or access to the source. mark twain, and canby herself, famously defended and believed her.
+
+        </p>
+
+      </section>
+
+            <section class="fact" aria-label="Observation 6">
+
+        <p>
+- people, often scientists, who wanted to be fully immersed in their own art/work to an extent that is astounding: newton taste tested arsenic, tesla allowed more than 250 volts of electrical shocks to be tested on him, freud nearly overdosed on cocaine, aldous huxley took on a drug induced trance experiment on himself; and thus, andrija puharich (a famous parapsychology research), in spirit of these, thought it was alright to drug harry stump in order to truly test his trance performances.
+
+        </p>
+
+      </section>
+
+            </section>
+
+            <section class="fact" aria-label="Observation 7">
+
+        <p>
+- the doors of perception, a 63 page book by aldous huxley, was written in a drug induced trance: he injected himself with what is now called peyote. the book, widely considered controversial, was made illegal in the mccarthy era but inspired jim morrison so much that he named his band (the doors) after this book.
+
+        </p>
+
+      </section>
+
+
+            </section>
+
+            <section class="fact" aria-label="Observation 8">
+
+        <p>
+- quantico, a marine corps base in virginia, contains a replica of a vietnamese village complete with tunnels, traps, waterways and bridges. this was build both to train marines physically, but also experiment with strange psychic divining and dowsing techniques.
+
+        </p>
+
+      </section>
+
+
+            </section>
+
+            <section class="fact" aria-label="Observation 9">
+
+        <p>
+- rasputin, famously not killable despite several attempts, was finally brought down by being poisoned twice, shot, then drowned in the icy neva river to make sure he was dead. he was famous for allegedly being able to sway people with the power of his eyes, that he once cured haemophilia, and advised the army in wwi because of his ability to make future predictions of strategy that always worked out in the army’s favour.
+
+        </p>
+
+      </section>
+
+      <!-- =========================================
+           OPTIONAL IMAGE TEMPLATE
+
+           Copy this into any fact section and
+           remove the surrounding comment markers.
+
+      <figure>
+
+        <img
+          src="images/example.jpg"
+          alt="Description of historical image"
+          loading="lazy"
+        >
+
+        <figcaption>
+          Image description and source credit.
+        </figcaption>
+
+      </figure>
+
+           ========================================= -->
+
+
+      <!-- =========================================
+           OPTIONAL CLOSING NOTE
+           ========================================= -->
+
+      <p class="closing">
+        I'll continue adding to this collection as I
+        come across more interesting things.
+      </p>
+
+
+    </article>
+
+  </main>
+
+
+  <footer>
+    © Roma Patel
+  </footer>
+
+</body>
+</html>
