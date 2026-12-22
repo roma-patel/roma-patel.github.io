@@ -1,0 +1,389 @@
+
+:root {
+  --bg: #fbfaf7;
+  --paper: #fff;
+  --text: #22231f;
+  --muted: #686a62;
+  --accent: #7b3f2e;
+  --line: #dedbd3;
+  --soft: #f2eee7;
+  --max: 1080px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+
+/* =========================================
+   NAVIGATION
+   ========================================= */
+
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(251, 250, 247, .96);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+}
+
+.nav-inner {
+  max-width: var(--max);
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 15px 24px;
+}
+
+.brand {
+  font-family: "Libre Franklin", sans-serif;
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: -.02em;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+}
+
+.links a {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.links a.active {
+  color: var(--accent);
+}
+
+
+/* =========================================
+   ARTICLE LAYOUT
+   ========================================= */
+
+main {
+  max-width: 820px;
+  margin: auto;
+  padding: 48px 24px 80px;
+}
+
+main.wide {
+  max-width: 1000px;
+}
+
+.back-link {
+  font-size: 13px;
+}
+
+.post-header {
+  margin: 36px 0 32px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.eyebrow {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+h1 {
+  font-family: "Libre Franklin", sans-serif;
+  font-size: clamp(30px, 5vw, 42px);
+  line-height: 1.2;
+  letter-spacing: -.035em;
+  margin: 0;
+}
+
+h2 {
+  font-family: "Libre Franklin", sans-serif;
+  font-size: 24px;
+  line-height: 1.35;
+  letter-spacing: -.02em;
+  margin: 40px 0 18px;
+}
+
+h3 {
+  font-family: "Libre Franklin", sans-serif;
+  font-size: 18px;
+  line-height: 1.4;
+  margin: 28px 0 12px;
+}
+
+article {
+  overflow-wrap: anywhere;
+}
+
+article p {
+  margin: 0 0 24px;
+}
+
+article a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+article ul,
+article ol {
+  padding-left: 24px;
+}
+
+article li {
+  margin-bottom: 9px;
+}
+
+article li ul {
+  margin-top: 8px;
+}
+
+
+/* =========================================
+   CODE EXAMPLES
+   ========================================= */
+
+pre {
+  padding: 22px;
+  margin: 24px 0 30px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow-x: auto;
+  overflow-wrap: normal;
+  font-size: 13px;
+  line-height: 1.8;
+  tab-size: 4;
+}
+
+code {
+  font-family: "DM Mono", "Courier New", monospace;
+}
+
+p code {
+  background: var(--soft);
+  padding: 2px 5px;
+  font-size: .9em;
+}
+
+
+/* =========================================
+   QUOTATIONS
+   ========================================= */
+
+blockquote {
+  margin: 24px 0 32px;
+  padding: 22px 26px;
+  background: var(--soft);
+  border-left: 3px solid var(--accent);
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-style: italic;
+}
+
+blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+
+/* =========================================
+   ILLUSTRATIONS
+   ========================================= */
+
+figure {
+  margin: 24px 0 40px;
+}
+
+figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: auto;
+}
+
+figcaption {
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+  margin-top: 12px;
+}
+
+
+/* =========================================
+   PERSONAL COLLECTIONS
+   ========================================= */
+
+.collection {
+  font-family: "DM Mono", "Courier New", monospace;
+  font-size: 14px;
+  line-height: 1.9;
+  letter-spacing: -.015em;
+}
+
+.place-group {
+  display: grid;
+  grid-template-columns: 145px minmax(0, 1fr);
+  gap: 28px;
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+}
+
+.place-group h2 {
+  font-family: "Libre Franklin", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.place-group p {
+  margin: 0 0 18px;
+}
+
+.place-group p:last-child {
+  margin-bottom: 0;
+}
+
+.place-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.place-group li {
+  margin: 0 0 12px;
+}
+
+.place-group li:last-child {
+  margin-bottom: 0;
+}
+
+.collection strong {
+  font-weight: 500;
+}
+
+.collection-heading {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+
+/* =========================================
+   RESOURCE DIRECTORY
+   ========================================= */
+
+.catalog {
+  border-top: 1px solid var(--line);
+  margin-top: 30px;
+}
+
+.catalog-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.catalog-item a {
+  font-family: "Libre Franklin", sans-serif;
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.catalog-item a:hover {
+  color: var(--accent);
+}
+
+.arrow {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+.footer {
+  max-width: var(--max);
+  margin: auto;
+  padding: 28px 24px 44px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 760px) {
+
+  .nav-inner {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .links {
+    gap: 14px;
+  }
+
+  main {
+    padding: 32px 22px 48px;
+  }
+
+  .post-header {
+    margin-top: 28px;
+  }
+
+  .place-group {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .collection {
+    font-size: 13px;
+  }
+
+  .catalog-item a {
+    font-size: 16px;
+  }
+
+}
