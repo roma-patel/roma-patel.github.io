@@ -1,519 +1,462 @@
+
 <!DOCTYPE html>
 <html lang="en">
- <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1" name="viewport"/>
-  <title>
-   Blog · Roma Patel
-  </title>
-  <link href="https://fonts.googleapis.com" rel="preconnect"/>
-  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Libre+Franklin:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Blog · Roma Patel</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Franklin:wght@600;700&display=swap"
+        rel="stylesheet">
+
   <style>
-   :root {
-  --bg:#fbfaf7;
-  --paper:#fff;
-  --text:#22231f;
-  --muted:#686a62;
-  --accent:#7b3f2e;
-  --line:#dedbd3;
-  --soft:#f2eee7;
-  --max:1080px
-}
+    :root {
+      --bg: #fbfaf7;
+      --paper: #fff;
+      --text: #22231f;
+      --muted: #686a62;
+      --accent: #7b3f2e;
+      --line: #dedbd3;
+      --soft: #f2eee7;
+      --max: 1080px;
+    }
 
-* {
-  box-sizing:border-box
-}
+    * {
+      box-sizing: border-box;
+    }
 
-html {
-  scroll-behavior:smooth
-}
+    html {
+      scroll-behavior: smooth;
+    }
 
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Inter,Arial,sans-serif;
-  line-height:1.72;
-  font-size:16px
-}
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, Arial, sans-serif;
+      line-height: 1.72;
+      font-size: 16px;
+    }
 
-a {
-  color:var(--accent);
-  text-decoration:none
-}
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
 
-a:hover {
-  text-decoration:underline
-}
+    a:hover {
+      text-decoration: underline;
+    }
 
-.site-nav {
-  position:sticky;
-  top:0;
-  z-index:10;
-  background:rgba(251,250,247,.96);
-  border-bottom:1px solid var(--line);
-  backdrop-filter:blur(10px)
-}
+    /* Navigation */
 
-.nav-inner {
-  max-width:var(--max);
-  margin:auto;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:15px 24px
-}
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(251, 250, 247, .96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
 
-.brand {
-  font-family:"Libre Franklin",sans-serif;
-  font-weight:700;
-  letter-spacing:-.02em;
-  color:var(--text);
-  font-size:19px
-}
+    .nav-inner {
+      max-width: var(--max);
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 15px 24px;
+    }
 
-.links {
-  display:flex;
-  gap:28px
-}
+    .brand {
+      font-family: "Libre Franklin", sans-serif;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--text);
+      font-size: 19px;
+      white-space: nowrap;
+    }
 
-.links a {
-  color:var(--text);
-  font-size:14px;
-  font-weight:500
-}
+    .links {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
 
-.links a.active {
-  color:var(--accent)
-}
+    .links a {
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+    }
 
-.page-head {
-  max-width:var(--max);
-  margin:auto;
-  padding:72px 24px 48px;
-  border-bottom:1px solid var(--line)
-}
+    .links a.active {
+      color: var(--accent);
+    }
 
-.eyebrow {
-  font-size:13px;
-  text-transform:uppercase;
-  letter-spacing:.14em;
-  color:var(--accent);
-  font-weight:600;
-  margin-bottom:12px
-}
+    /* Page header */
 
-.page-head h1 {
-  font-family:"Libre Franklin",sans-serif;
-  font-size:44px;
-  line-height:1.08;
-  letter-spacing:-.035em;
-  margin:0 0 14px
-}
+    .page-head {
+      max-width: var(--max);
+      margin: auto;
+      padding: 72px 24px 48px;
+      border-bottom: 1px solid var(--line);
+    }
 
-.page-head p {
-  max-width:720px;
-  color:var(--muted);
-  margin:0
-}
+    .eyebrow {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
 
-.section {
-  max-width:var(--max);
-  margin:auto;
-  padding:52px 24px;
-  border-bottom:1px solid var(--line)
-}
+    .page-head h1 {
+      font-family: "Libre Franklin", sans-serif;
+      font-size: 44px;
+      line-height: 1.08;
+      letter-spacing: -.035em;
+      margin: 0 0 14px;
+    }
 
-.section-grid {
-  display:grid;
-  grid-template-columns:190px minmax(0,1fr);
-  gap:54px
-}
+    .page-head p {
+      max-width: 720px;
+      color: var(--muted);
+      margin: 0;
+    }
 
-.section h2,.section-label {
-  font-family:"Libre Franklin",sans-serif;
-  font-size:18px;
-  margin:2px 0;
-  letter-spacing:-.02em
-}
+    /* Archive layout */
 
-.content p {
-  margin:0 0 20px
-}
+    .section {
+      max-width: var(--max);
+      margin: auto;
+      padding: 52px 24px;
+      border-bottom: 1px solid var(--line);
+    }
 
-.project {
-  padding:0 0 30px;
-  margin-bottom:30px;
-  border-bottom:1px solid var(--line)
-}
+    .section-grid {
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1fr);
+      gap: 54px;
+      align-items: start;
+    }
 
-.project:last-child {
-  border-bottom:0;
-  margin-bottom:0;
-  padding-bottom:0
-}
+    .section-label {
+      font-family: "Libre Franklin", sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      margin: 2px 0;
+      letter-spacing: -.02em;
+    }
 
-.project h3 {
-  font-family:"Libre Franklin",sans-serif;
-  font-size:22px;
-  line-height:1.3;
-  margin:0 0 10px;
-  letter-spacing:-.02em
-}
+    .blog-groups {
+      display: grid;
+      gap: 46px;
+      min-width: 0;
+    }
 
-.project p {
-  color:var(--muted);
-  margin:0
-}
+    .blog-group h2 {
+      font-family: "Libre Franklin", sans-serif;
+      font-size: 22px;
+      line-height: 1.35;
+      margin: 0 0 12px;
+      letter-spacing: -.02em;
+    }
 
-.blog-list {
-  display:grid
-}
+    /* Blog entries */
 
-.blog-item {
-  display:grid;
-  grid-template-columns:26px 1fr;
-  gap:14px;
-  padding:14px 0;
-  border-bottom:1px solid var(--line);
-  align-items:baseline
-}
+    .blog-list {
+      display: grid;
+      counter-reset: none;
+    }
 
-.blog-item:last-child {
-  border-bottom:0
-}
+    .blog-item {
+      display: grid;
+      grid-template-columns: 26px minmax(0, 1fr);
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+      counter-increment: posts;
+    }
 
-.blog-num {
-  font-size:12px;
-  color:var(--muted)
-}
+    .blog-groups {
+      counter-reset: posts;
+    }
 
-.blog-item a {
-  font-family:"Libre Franklin",sans-serif;
-  font-weight:600;
-  color:var(--text)
-}
+    .blog-item::before {
+      content: counter(posts, decimal-leading-zero);
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
 
-.blog-item a:hover {
-  color:var(--accent)
-}
+    .blog-item:last-child {
+      border-bottom: 0;
+    }
 
-.pub-group {
-  margin-bottom:50px
-}
+    .blog-item a {
+      font-family: "Libre Franklin", sans-serif;
+      font-weight: 600;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
 
-.pub-group:last-child {
-  margin-bottom:0
-}
+    .blog-item a:hover {
+      color: var(--accent);
+    }
 
-.pub-group h2 {
-  font-family:"Libre Franklin",sans-serif;
-  font-size:18px;
-  margin:0 0 16px
-}
+    /* Footer */
 
-.publication {
-  padding:17px 0;
-  border-bottom:1px solid var(--line)
-}
+    .footer {
+      max-width: var(--max);
+      margin: auto;
+      padding: 30px 24px 44px;
+      color: var(--muted);
+      font-size: 13px;
+    }
 
-.publication:first-of-type {
-  border-top:1px solid var(--line)
-}
+    /* Mobile layout */
 
-.pub-title {
-  font-family:"Libre Franklin",sans-serif;
-  font-size:17px;
-  font-weight:600;
-  line-height:1.45;
-  margin-bottom:5px
-}
+    @media (max-width: 760px) {
+      .nav-inner {
+        flex-wrap: wrap;
+      }
 
-.pub-meta {
-  font-size:14px;
-  color:var(--muted);
-  line-height:1.6
-}
+      .links {
+        gap: 14px;
+      }
 
-.pub-meta a {
-  font-weight:600
-}
+      .page-head {
+        padding-top: 48px;
+      }
 
-.note {
-  background:var(--soft);
-  border-left:3px solid var(--accent);
-  padding:18px 20px;
-  color:var(--muted);
-  margin-bottom:36px
-}
+      .page-head h1 {
+        font-size: 36px;
+      }
 
-.footer {
-  max-width:var(--max);
-  margin:auto;
-  padding:30px 24px 44px;
-  color:var(--muted);
-  font-size:13px
-}
+      .section {
+        padding-top: 32px;
+        padding-bottom: 32px;
+      }
 
-@media(max-width:760px) {
-  .links {
-    gap:14px;
-    flex-wrap:wrap;
-    justify-content:flex-end
-  }
-  .page-head {
-    padding-top:48px
-  }
-  .page-head h1 {
-    font-size:36px
-  }
-  .section-grid {
-    grid-template-columns:1fr;
-    gap:22px
-  }
-}
-   .blog-groups {
-  display:grid;
-  gap:46px;
-}
+      .section-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
 
-.blog-group h2 {
-  font-family:"Libre Franklin",sans-serif;
-  font-size:22px;
-  margin:0 0 8px;
-  letter-spacing:-.02em;
-}
+      .blog-groups {
+        gap: 32px;
+      }
+
+      .blog-group h2 {
+        font-size: 20px;
+      }
+    }
   </style>
- </head>
- <body>
+</head>
 
-  <nav class="site-nav"><div class="nav-inner"><a class="brand" href="index.html">Roma Patel</a><div class="links"><a href="index.html">About</a><a href="research-code.html">Research+Code</a><a href="blog.html">Blog</a><a href="papers.html">Papers</a><a href="talks.html">Talks</a></div></div></nav>
-  <header class="page-head">
-   <div class="eyebrow">
-    Notes · Resources · Miscellany
-   </div>
-   <h1>
-    Posts
-   </h1>
-   <p>
-    Research notes, technical resources, reading, and assorted things I want to remember.
-   </p>
-  </header>
-  <main>
-   <section class="section">
-    <div class="section-grid">
-     <div class="section-label">
-      Archive
-     </div>
-     <div class="blog-groups">
-      <section class="blog-group">
-       <h2>
-        Research notes
-       </h2>
-       <div class="blog-list">
+<body>
 
-         <div class="blog-item">
-         <div class="blog-num">
-          01
-         </div>
-         <div>
-          <a href="blog/facts.html">
-           A collection of (often) scientific facts
-          </a>
-         </div>
-        </div>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="nav-inner">
 
-        
-        
-        <div class="blog-item">
-         <div class="blog-num">
-          02
-         </div>
-         <div>
-          <a href="/blog/mark.html">
-           On semantic markarese
-          </a>
-         </div>
-        </div>
+      <a class="brand" href="index.html">
+        Roma Patel
+      </a>
 
-         
-        <div class="blog-item">
-         <div class="blog-num">
-          03
-         </div>
-         <div>
-          <a href="blog/pp.html">
-           Katz, Fodor and the projection problem
-          </a>
-         </div>
-        </div>
-         
-         
-         <div class="blog-num">
-          04
-         </div>
-         <div>
-          <a href="blog/tagging-scheme.html">
-           Which tagging scheme works best?
-          </a>
-         </div>
-        </div>
-        <div class="blog-item">
+      <div class="links">
+        <a href="index.html">About</a>
+        <a href="research-code.html">Research+Code</a>
+        <a class="active" href="blog.html" aria-current="page">Blog</a>
+        <a href="papers.html">Papers</a>
+        <a href="talks.html">Talks</a>
+      </div>
 
-         
-         <div class="blog-num">
-          05
-         </div>
-         <div>
-          <a href="blog/relative-adj.html">
-           Quantifying relative intensity of adjectives
-          </a>
-         </div>
-        </div>
-
-
-         <div class="blog-item">
-         <div class="blog-num">
-          06
-         </div>
-         <div>
-          <a href="latex-notes/representation_models.pdf">
-           On prototypes and exemplars
-          </a>
-         </div>
-        </div>
-        <div class="blog-item">
-        
-       </div>
-
-       
-      </section>
-      <section class="blog-group">
-       <h2>
-        Resources &amp; technical notes
-       </h2>
-       <div class="blog-list">
-        <div class="blog-item">
-         <div class="blog-num">
-          07
-         </div>
-         <div>
-          <a href="blog/nlp-papers.html">
-           Annotated Catalogs of Relevant Papers
-          </a>
-         </div>
-        </div>
-        <div class="blog-item">
-         <div class="blog-num">
-          08
-         </div>
-         <div>
-          <a href="blog/nlp-resources.html">
-           NLP resources
-          </a>
-         </div>
-        </div>
-        <div class="blog-item">
-         <div class="blog-num">
-          09
-         </div>
-         <div>
-          <a href="blog/scraping101.html">
-           Web Scraping 101
-          </a>
-         </div>
-        </div>
-        <div class="blog-item">
-         <div class="blog-num">
-          10
-         </div>
-         <div>
-          <a href="blog/notes.html">
-           Lecture Notes
-          </a>
-         </div>
-        </div>
-       </div>
-      </section>
-      <section class="blog-group">
-       <h2>
-        Books, places &amp; miscellany
-       </h2>
-       <div class="blog-list">
-        <div class="blog-item">
-         <div class="blog-num">
-          11
-         </div>
-         <div>
-          <a href="blog/book-list.html">
-           Classic Book List
-          </a>
-         </div>
-        </div>
-        
-       <!--  <div class="blog-item">
-         <div class="blog-num">
-          12
-         </div>
-         <div>
-          <a href="blog/obscure-sorrows.html">
-           DOBS
-          </a>
-         </div>
-        </div> -->
-
-        
-       <!-- <div class="blog-item">
-         <div class="blog-num">
-          13
-         </div>
-         <div>
-          <a href="blog/picture-blog.html">
-           Picture blog
-          </a>
-         </div>
-        </div> -->
-
-        
-        <div class="blog-item">
-         <div class="blog-num">
-          14
-         </div>
-         <div>
-          <a href="blog/coffee-shops.html">
-           Coffee shops
-          </a>
-         </div>
-        </div>
-        <div class="blog-item">
-         <div class="blog-num">
-          15
-         </div>
-         <div>
-          <a href="blog/cocktail-bars.html">
-           Cocktail bars
-          </a>
-         </div>
-        </div>
-        <div class="blog-item">
-         <div class="blog-num">
-          16
-         </div>
-         <div>
-          <a href="blog/bookstores.html">
-           Bookstores
-          </a>
-         </div>
-        </div>
-       </div>
-      </section>
-     </div>
     </div>
-   </section>
+  </nav>
+
+
+  <header class="page-head">
+
+    <div class="eyebrow">
+      Notes · Resources · Miscellany
+    </div>
+
+    <h1>Posts</h1>
+
+    <p>
+      Research notes, technical resources, reading,
+      and assorted things I want to remember.
+    </p>
+
+  </header>
+
+
+  <main>
+
+    <section class="section">
+
+      <div class="section-grid">
+
+        <div class="section-label">
+          Archive
+        </div>
+
+        <div class="blog-groups">
+
+
+          <!-- RESEARCH NOTES -->
+
+          <section class="blog-group">
+
+            <h2>Research notes</h2>
+
+            <div class="blog-list">
+
+              <div class="blog-item">
+                <a href="blog/facts.html">
+                  A collection of (often) scientific facts
+                </a>
+              </div>
+
+              <div class="blog-item">
+                <a href="blog/mark.html">
+                  On semantic markarese
+                </a>
+              </div>
+
+              <div class="blog-item">
+                <a href="blog/pp.html">
+                  Katz, Fodor and the projection problem
+                </a>
+              </div>
+
+              <div class="blog-item">
+                <a href="blog/tagging-scheme.html">
+                  Which tagging scheme works best?
+                </a>
+              </div>
+
+              <div class="blog-item">
+                <a href="blog/relative-adj.html">
+                  Quantifying relative intensity of adjectives
+                </a>
+              </div>
+
+              <div class="blog-item">
+                <a href="latex-notes/representation_models.pdf">
+                  On prototypes and exemplars
+                </a>
+              </div>
+
+            </div>
+
+          </section>
+
+
+          <!-- RESOURCES AND TECHNICAL NOTES -->
+
+          <section class="blog-group">
+
+            <h2>Resources &amp; technical notes</h2>
+
+            <div class="blog-list">
+
+              <div class="blog-item">
+                <a href="blog/nlp-papers.html">
+                  Annotated Catalogs of Relevant Papers
+                </a>
+              </div>
+
+              <div class="blog-item">
+                <a href="blog/nlp-resources.html">
+                  NLP resources
+                </a>
+              </div>
+
+              <div class="blog-item">
+                <a href="blog/scraping101.html">
+                  Web Scraping 101
+                </a>
+              </div>
+
+              <div class="blog-item">
+                <a href="blog/notes.html">
+                  Lecture Notes
+                </a>
+              </div>
+
+            </div>
+
+          </section>
+
+
+          <!-- BOOKS, PLACES AND MISCELLANY -->
+
+          <section class="blog-group">
+
+            <h2>Books, places &amp; miscellany</h2>
+
+            <div class="blog-list">
+
+              <div class="blog-item">
+                <a href="blog/book-list.html">
+                  Classic Book List
+                </a>
+              </div>
+
+              <!--
+              <div class="blog-item">
+                <a href="blog/obscure-sorrows.html">
+                  DOBS
+                </a>
+              </div>
+
+              <div class="blog-item">
+                <a href="blog/picture-blog.html">
+                  Picture blog
+                </a>
+              </div>
+              -->
+
+              <div class="blog-item">
+                <a href="blog/coffee-shops.html">
+                  Coffee shops
+                </a>
+              </div>
+
+              <div class="blog-item">
+                <a href="blog/cocktail-bars.html">
+                  Cocktail bars
+                </a>
+              </div>
+
+              <div class="blog-item">
+                <a href="blog/bookstores.html">
+                  Bookstores
+                </a>
+              </div>
+
+            </div>
+
+          </section>
+
+        </div>
+
+      </div>
+
+    </section>
+
   </main>
+
+
   <footer class="footer">
-   © Roma Patel
+    © Roma Patel
   </footer>
- </body>
+
+</body>
 </html>
