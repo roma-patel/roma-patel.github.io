@@ -1,101 +1,331 @@
 
-
-
-
-
 <!DOCTYPE html>
-<html>
-<title>Roma Patel</title>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-<style>
-body,h1,h2,h3,h4,h5,h6 {font-family: "Montserrat", sans-serif}
-.w3-bar,h1,button {font-family: "Montserrat", sans-serif}
-.fa-anchor,.fa-coffee {font-size:200px}
-a:link {
-    color: green;
-    background-color: transparent;
-    text-decoration: none;
-}
-a:visited {
-    color: green;
-    background-color: transparent;
-    text-decoration: none;
-}
-</style>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Annotated Catalogs of Relevant Papers · Roma Patel</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Franklin:wght@600;700&display=swap"
+        rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #fbfaf7;
+      --paper: #fff;
+      --text: #22231f;
+      --muted: #686a62;
+      --accent: #7b3f2e;
+      --line: #dedbd3;
+      --soft: #f2eee7;
+      --max: 1080px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.85;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Navigation */
+
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(251, 250, 247, .96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-inner {
+      max-width: var(--max);
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 15px 24px;
+    }
+
+    .brand {
+      font-family: "Libre Franklin", sans-serif;
+      font-weight: 700;
+      font-size: 19px;
+      letter-spacing: -.02em;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+    }
+
+    .links a {
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .links a.active {
+      color: var(--accent);
+    }
+
+    /* Article layout */
+
+    main {
+      max-width: 900px;
+      margin: auto;
+      padding: 48px 24px 80px;
+    }
+
+    .back-link {
+      font-size: 13px;
+    }
+
+    .post-header {
+      margin: 36px 0 32px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: "Libre Franklin", sans-serif;
+      font-size: clamp(30px, 5vw, 42px);
+      line-height: 1.2;
+      letter-spacing: -.035em;
+      margin: 0;
+    }
+
+    article p {
+      margin: 0 0 24px;
+    }
+
+    article p a {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Catalog list */
+
+    .catalog {
+      margin-top: 36px;
+      border-top: 1px solid var(--line);
+    }
+
+    .catalog-item {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 19px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .catalog-item a {
+      font-family: "Libre Franklin", sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .catalog-item a:hover {
+      color: var(--accent);
+    }
+
+    .arrow {
+      color: var(--accent);
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .footer {
+      max-width: var(--max);
+      margin: auto;
+      padding: 28px 24px 44px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 760px) {
+      .nav-inner {
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .links {
+        gap: 14px;
+      }
+
+      main {
+        padding: 32px 22px 48px;
+      }
+
+      .post-header {
+        margin-top: 28px;
+      }
+
+      .catalog-item a {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+
 <body>
 
-<!-- Navbar -->
-<div class="w3-top">
-  <div class="w3-bar w3-white w3-card w3-left-align w3-large">
-    <a class="w3-bar-item w3-button w3-hide-medium w3-hide-large w3-right w3-padding-large w3-hover-white w3-large w3-white" href="javascript:void(0);" onclick="myFunction()" title="Toggle Navigation Menu"><i class="fa fa-bars"></i></a>
-    <a href="#" class="w3-bar-item w3-button w3-padding-large w3-white"></a>
-    <a href=/people/rpatel59/index.html class="w3-bar-item w3-button w3-hide-small w3-padding-large w3-hover-white">About</a>
-    <a href=/people/rpatel59/research-code.html class="w3-bar-item w3-button w3-hide-small w3-padding-large w3-hover-white">Research+Code</a>
-    <a href=/people/rpatel59/blog.html class="w3-bar-item w3-button w3-hide-small w3-padding-large w3-hover-white">Blog</a>
-  </div>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="nav-inner">
 
-  <!-- Navbar on small screens -->
-  <div id="navDemo" class="w3-bar-block w3-white w3-hide w3-hide-large w3-hide-medium w3-large">
-    <a href=/people/rpatel59/index.html class="w3-bar-item w3-button w3-padding-large">About</a>
-    <a href=/people/rpatel59/research-code.html class="w3-bar-item w3-button w3-padding-large">Research+Code</a>
-    <a href=/people/rpatel59/blog.html class="w3-bar-item w3-button w3-padding-large">Blog</a>
-  </div>
-</div>
+      <a class="brand" href="../index.html">Roma Patel</a>
 
-<!-- Header -->
-<header class="w3-container w3-black w3-center" style="padding:128px 16px">
-</header>
+      <div class="links">
+        <a href="../index.html">About</a>
+        <a href="../research-code.html">Research+Code</a>
+        <a class="active" href="../blog.html">Blog</a>
+        <a href="../papers.html">Papers</a>
+        <a href="../talks.html">Talks</a>
+      </div>
 
-<!-- First Grid -->
-<div class="w3-row-padding w3-padding-64 w3-container">
-  <div class="w3-content">
-    <div class="w3-twothird">
-      <h1>Posts</h1>
-      <p></p>
-      <p>None of the subsections below are an exhaustive or accurate representation of all the existing and recent work in the area, but I do try to regularly update for my own book-keeping. Other extremely useful annotated bibliographies segregated by topic can be found <a href=https://github.com/pliang279/awesome-multimodal-ml>here, for multimodal natural language processing</a>, <a href=https://github.com/jacobandreas/bibs/blob/master/nmn.md>here, for modular networks</a> and <a href=https://github.com/jacobandreas/bibs/blob/master/language_behavior.md>here, for planning with language</a></p>.
-      <p></p>
-      <p class="w3-text-grey"><a href=random.html>#1 Random?</a></p>   
-      <p class="w3-text-grey"><a href=relevant_1.html>#1 Linguistic Communication Channels and Recursive Reasoning</a></p>  
-      <p class="w3-text-grey"><a href=relevant_2.html>#2 General Purpose Meaning Representations</a></p>  
-      <p class="w3-text-grey"><a href=relevant_3.html>#3 Using Language to Structure Reinforcement Learning and Planning</a></p>  
-      <p class="w3-text-grey"><a href=relevant_4.html>#4 Language Grounding with Vision (and Multimodal Reasoning)</a></p>  
-      <p class="w3-text-grey"><a href=relevant_5.html>#5 Logical and Symbolic Reasoning and Program Induction</a></p>
-      <p class="w3-text-grey"><a href=relevant_6.html>#6 Interpretability through Explanation</a></p>
-      
+    </div>
+  </nav>
 
+  <main>
 
-          </div>
-  </div>
-</div>
+    <a class="back-link" href="../blog.html">
+      ← Back to blog
+    </a>
 
+    <header class="post-header">
 
+      <div class="eyebrow">Resources &amp; technical notes</div>
 
-<!-- Footer -->
-<footer class="w3-container w3-padding-64 w3-center w3-opacity">  
-  <div class="w3-xlarge w3-padding-32">
-    <i class="fa fa-github w3-hover-opacity"></i>
-    <i class="fa fa-twitter w3-hover-opacity"></i>
-    <i class="fa fa-linkedin w3-hover-opacity"></i>
- </div>
- <p>Powered by <a href="https://www.w3schools.com/w3css/default.asp" target="_blank">w3.css</a></p>
-</footer>
+      <h1>Annotated Catalogs of Relevant Papers</h1>
 
-<script>
-// Used to toggle the menu on small screens when clicking on the menu button
-function myFunction() {
-    var x = document.getElementById("navDemo");
-    if (x.className.indexOf("w3-show") == -1) {
-        x.className += " w3-show";
-    } else { 
-        x.className = x.className.replace(" w3-show", "");
-    }
-}
-</script>
+    </header>
+
+    <article>
+
+      <p>
+        Dec 2020. None of the subsections below are an exhaustive or accurate representation of all the existing and recent work in the area, but I do try to regularly update for my own book-keeping. Other extremely useful annotated bibliographies segregated by topic can be found
+        <a href="https://github.com/pliang279/awesome-multimodal-ml">here, for multimodal natural language processing</a>,
+        <a href="https://github.com/jacobandreas/bibs/blob/master/nmn.md">here, for modular networks</a>
+        and
+        <a href="https://github.com/jacobandreas/bibs/blob/master/language_behavior.md">here, for planning with language</a>.
+      </p>
+
+      <div class="catalog">
+
+        <div class="catalog-item">
+
+          <a href="random.html">
+            #1 Random?
+          </a>
+
+          <span class="arrow" aria-hidden="true">→</span>
+
+        </div>
+
+        <div class="catalog-item">
+
+          <a href="relevant_1.html">
+            #1 Linguistic Communication Channels and Recursive Reasoning
+          </a>
+
+          <span class="arrow" aria-hidden="true">→</span>
+
+        </div>
+
+        <div class="catalog-item">
+
+          <a href="relevant_2.html">
+            #2 General Purpose Meaning Representations
+          </a>
+
+          <span class="arrow" aria-hidden="true">→</span>
+
+        </div>
+
+        <div class="catalog-item">
+
+          <a href="relevant_3.html">
+            #3 Using Language to Structure Reinforcement Learning and Planning
+          </a>
+
+          <span class="arrow" aria-hidden="true">→</span>
+
+        </div>
+
+        <div class="catalog-item">
+
+          <a href="relevant_4.html">
+            #4 Language Grounding with Vision (and Multimodal Reasoning)
+          </a>
+
+          <span class="arrow" aria-hidden="true">→</span>
+
+        </div>
+
+        <div class="catalog-item">
+
+          <a href="relevant_5.html">
+            #5 Logical and Symbolic Reasoning and Program Induction
+          </a>
+
+          <span class="arrow" aria-hidden="true">→</span>
+
+        </div>
+
+        <div class="catalog-item">
+
+          <a href="relevant_6.html">
+            #6 Interpretability through Explanation
+          </a>
+
+          <span class="arrow" aria-hidden="true">→</span>
+
+        </div>
+
+      </div>
+
+    </article>
+
+  </main>
+
+  <footer class="footer">
+    © Roma Patel
+  </footer>
 
 </body>
 </html>
